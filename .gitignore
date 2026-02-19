@@ -1,0 +1,29 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+ENV/
+
+# YOLO/Ultralytics models and logs
+*.pt
+runs/
+yolov8n.pt
+
+# Data and CSV outputs
+*.csv
+unique_detections.csv
+
+# IDE specific files
+.vscode/
+.idea/
+
+# Google Drive API Credentials (IMPORTANT)
+credentials.json
+client_secrets.json
+settings.yaml
+*.token

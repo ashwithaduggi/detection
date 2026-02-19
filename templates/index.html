@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Detection Portal</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background: #f4f4f9; padding-top: 50px; }
+        .btn-container { margin-top: 30px; }
+        .btn { background: #4CAF50; color: white; padding: 15px 32px; font-size: 18px; border: none; cursor: pointer; border-radius: 8px; transition: 0.3s; margin: 10px; }
+        .btn-stop { background: #f44336; }
+        .btn:hover { opacity: 0.8; }
+        #status-box { margin-top: 20px; font-weight: bold; color: #333; padding: 10px; }
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #3498db; border-radius: 50%; width: 30px; height: 30px; animation: spin 2s linear infinite; display: inline-block; vertical-align: middle; margin-right: 10px; display: none;}
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <h1>AI Object Detection & Cloud Sync</h1>
+    <p>Control the detection system below. The local camera window will open on your PC.</p>
+
+    <div class="btn-container">
+        <button onclick="sendCommand('/start_detection')" class="btn">🚀 Start Detecting</button>
+        <button onclick="sendCommand('/stop_detection')" class="btn btn-stop">🛑 Stop & Upload</button>
+    </div>
+
+    <div id="status-box">
+        <div id="loader" class="loader"></div>
+        <span id="status-text">Ready</span>
+    </div>
+
+    <script>
+        function sendCommand(endpoint) {
+            const statusText = document.getElementById('status-text');
+            const loader = document.getElementById('loader');
+
+            statusText.innerText = "Processing...";
+            loader.style.display = "inline-block";
+
+            fetch(endpoint, { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    statusText.innerText = data.status;
+                    loader.style.display = "none";
+                })
+                .catch(error => {
+                    statusText.innerText = "Error connecting to server";
+                    loader.style.display = "none";
+                });
+        }
+    </script>
+</body>
+</html>
